@@ -133,12 +133,10 @@ h1 span { display: block; white-space: nowrap }
 .trk { position: relative; height: 34px }
 .bar { position: absolute; top: 3px; bottom: 3px; background: var(--blue); border-radius: 9px; min-width: 10px }
 .bar.live { background: var(--live); border-radius: 9px 0 0 9px }
-.bar .est { position: absolute; top: 0; bottom: 0; left: 100%; border-radius: 0 9px 9px 0; background: repeating-linear-gradient(115deg, var(--live) 0 3px, transparent 3px 8px); opacity: .6 }
 .dt { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 15px; font-weight: 500; line-height: 1.2; padding: 2px 8px }
 .dt.in { color: var(--on-live) } .dt.in.done { color: var(--bg) }
 .more { position: relative; padding: 0 0 24px; width: calc(var(--c1) + 18%); min-width: min(100%, 560px) }
 .more small { display: block; font-size: 15px; color: var(--soft); margin-top: 8px }
-.sub { font-size: 38px; margin: 64px 0 6px }
 .row.flash .who strong { animation: flash 2s }
 @keyframes flash { 0%, 60% { color: var(--blue) } }
 
@@ -150,13 +148,16 @@ h1 span { display: block; white-space: nowrap }
 .drop { padding: 13px 14px 15px; font-size: 14.5px; line-height: 1.34; border-radius: 12px; transition: opacity .3s, transform .5s cubic-bezier(.2, .8, .2, 1) }
 .yr .drop:nth-child(2) { border-radius: 0 0 12px 12px } .yr .drop:last-child { border-bottom-left-radius: 34px; border-bottom-right-radius: 34px; padding-bottom: 26px }
 .drop b { display: block; font-weight: 600 } .drop em { display: block; font-style: normal; font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.22; margin: 4px 0 7px }
-.drop.dim { opacity: .13 }
+.rest { background: var(--tint); font-weight: 600; font-size: 15.5px; text-align: left; transition: background .15s } .rest:hover { background: var(--line) }
+.yr.none { opacity: .4 }
 .champion { background: var(--lime); color: #0c1236 } .runner { background: var(--sky); color: var(--ink) }
 .speaker { background: var(--live); color: var(--on-live) } .award { background: var(--violet); color: #fff }
 .filt i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px }
 
 /* Committees and skills */
 .duo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px }
+.duo.two { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.duo .fo { color: var(--soft); margin-top: 8px }
 .duo time { color: var(--soft) }
 .duo h3 { font-size: 29px; margin: 6px 0 8px; line-height: 1.08 }
 .duo .ev { font-weight: 600; margin-bottom: 8px; color: var(--blue) }
@@ -187,6 +188,7 @@ h1 span { display: block; white-space: nowrap }
   .more { width: auto }
   .rain { display: block }
   .yr { display: grid; grid-template-columns: repeat(2, 1fr); padding-bottom: 34px; gap: 8px }
+  .yr.none { display: none }
   .yr h3 { order: 0; grid-column: 1 / -1; padding: 0 0 4px } .yr .drop:nth-child(n) { border-radius: 14px; padding: 14px 16px 16px }
 }
 @media (max-width: 760px) {
@@ -198,8 +200,8 @@ h1 span { display: block; white-space: nowrap }
   .sec { padding-top: 96px }
   .cal { --c1: 0% } .row::before { inset: 2px -10px }
   .row summary { display: block; padding-bottom: 14px } .who { padding: 12px 0 8px }
-  .cal .grid i:not(.today) { opacity: .6 } .grid .today { opacity: .8 } .grid .today::before { top: -50px } .sub { margin-bottom: 26px } .axis { font-size: 13px } .axis span { padding-left: 3px } .dt { font-size: 13px }
-  .duo { grid-template-columns: 1fr; gap: 40px }
+  .cal .grid i:not(.today) { opacity: .6 } .grid .today { opacity: .8 } .grid .today::before { top: -50px } .axis { font-size: 13px } .axis span { padding-left: 3px } .dt { font-size: 13px }
+  .duo, .duo.two { grid-template-columns: 1fr; gap: 40px }
   .sk { gap: 26px } .sk div { grid-template-columns: 1fr; gap: 4px }
   .end { border-radius: 28px 28px 0 0; padding-top: 72px; margin-top: 110px }
 }
@@ -248,8 +250,11 @@ h1 span { display: block; white-space: nowrap }
   <section class="sec" id="experience">
     <div class="head"><h2>Experience</h2><p>Sorted by finish date, with ongoing roles first. Each bar covers the months I was there. <button id="all">Open all details</button></p></div>
     <div class="cal"><div class="axis"></div><div class="grid"></div><div id="work"></div></div>
-    <h3 class="sub" id="education">Education</h3>
-    <div class="cal"><div class="axis"></div><div class="grid"></div><div id="study"></div></div>
+  </section>
+
+  <section class="sec" id="education">
+    <div class="head"><h2>Education</h2></div>
+    <div class="duo two" id="study"></div>
   </section>
 
   <section class="sec" id="achievements">
@@ -377,23 +382,21 @@ const PLACES = [
 
   /* Calendar */
   const now = new Date(), nowM = now.getFullYear() * 12 + now.getMonth() + now.getDate() / 31;
-  const all = [...WORK, ...STUDY];
-  const A0 = Math.min(...all.map(x => num(x.start))) - 1;
-  const A1 = Math.max(nowM + 1, ...all.map(x => num(x.est || x.end || x.start) + 2));
+    const A0 = Math.min(...WORK.map(x => num(x.start))) - 1;
+  const A1 = nowM + .6;
   const pc = m => (m - A0) / (A1 - A0) * 100;
   let ticks = '', lines = '';
-  for (let y = Math.ceil(A0 / 12); y * 12 < A1; y++) { ticks += `<span style="left:${pc(y * 12)}%">${y}</span>`; lines += `<i style="left:${pc(y * 12)}%"></i>` }
+  for (let y = Math.ceil(A0 / 12); y * 12 < A1 - 2; y++) { ticks += `<span style="left:${pc(y * 12)}%">${y}</span>`; lines += `<i style="left:${pc(y * 12)}%"></i>` }
   $$('.axis').forEach(e => e.innerHTML = ticks);
   $$('.cal .grid').forEach(e => { e.innerHTML = lines + `<i class="today" style="left:${pc(nowM)}%"></i>` });
   const row = (x, open) => {
     const s = pc(num(x.start)), e = pc(x.end ? num(x.end) + 1 : nowM), w = e - s;
-    const when = x.end ? (x.start === x.end ? fmt(x.end) : x.start.slice(0, 4) === x.end.slice(0, 4) ? fmt(x.start).slice(0, 3) + ' – ' + fmt(x.end) : fmt(x.start) + ' – ' + fmt(x.end)) : fmt(x.start) + ' – ' + (x.est ? 'est. ' + fmt(x.est) : 'now');
+    const when = x.end ? (x.start === x.end ? fmt(x.end) : x.start.slice(0, 4) === x.end.slice(0, 4) ? fmt(x.start).slice(0, 3) + ' – ' + fmt(x.end) : fmt(x.start) + ' – ' + fmt(x.end)) : fmt(x.start) + ' – now';
     const pos = w > 45 ? `<span class="dt in ${x.end ? 'done' : ''}" style="left:${s}%">${when}</span>` : s > 34 ? `<span class="dt" style="right:calc(${100 - s}% + 4px)">${when}</span>` : `<span class="dt" style="left:calc(${e}% + 4px)">${when}</span>`;
-    const est = x.est ? `<span class="est" style="width:${(pc(num(x.est) + 1) - e) / w * 100}%"></span>` : '';
-    return `<details class="row" id="${x.id}"${open ? ' open' : ''}><summary><div class="who"><strong>${esc(x.role)}</strong><span>${esc(x.org)}</span></div><div class="trk"><div class="bar ${x.end ? '' : 'live'}" style="left:${s}%;width:${w}%">${est}</div>${pos}</div></summary><div class="more">${esc(x.text)}<small>${esc(x.type)}</small></div></details>`;
+    return `<details class="row" id="${x.id}"${open ? ' open' : ''}><summary><div class="who"><strong>${esc(x.role)}</strong><span>${esc(x.org)}</span></div><div class="trk"><div class="bar ${x.end ? '' : 'live'}" style="left:${s}%;width:${w}%"></div>${pos}</div></summary><div class="more">${esc(x.text)}<small>${esc(x.type)}</small></div></details>`;
   };
   $('#work').innerHTML = WORK.map((x, i) => row(x, i === 0)).join('');
-  $('#study').innerHTML = STUDY.map(x => row(x, false)).join('');
+  $('#study').innerHTML = STUDY.map(x => `<div><time>${fmt(x.start)} – ${x.end ? fmt(x.end) : x.est ? 'est. ' + fmt(x.est) : 'now'}</time><h3>${esc(x.role)}</h3><p class="ev">${esc(x.org)}</p><p>${esc(x.text)}</p><p class="fo">${esc(x.type)}</p></div>`).join('');
   const allBtn = $('#all'), rows = $$('.row');
   allBtn.onclick = () => { const open = rows.some(r => !r.open); rows.forEach(r => r.open = open) };
   const syncAll = () => allBtn.textContent = rows.every(r => r.open) ? 'Close all details' : 'Open all details';
@@ -417,9 +420,16 @@ const PLACES = [
   /* Awards */
   const years = [...new Set(AWARDS.map(a => a.date.slice(0, 4)))], rain = $('#rain');
   rain.style.setProperty('--n', years.length);
-  rain.innerHTML = years.map(y => { const l = AWARDS.filter(a => a.date.startsWith(y)); return `<div class="yr"><h3>${y}<small>${l.length} ${l.length > 1 ? 'awards' : 'award'}</small></h3>${l.map(a => `<div class="drop ${a.rank}"><b>${esc(a.pos)}</b><em>${esc(a.title)}</em>${esc(a.by)}<br>${M[a.date.slice(5) - 1]} ${y}, ${a.assoc === 'high school' ? 'in high school' : 'for ' + esc(a.assoc)}</div>`).join('')}</div>` }).join('');
+  const CAP = 3, opened = new Set(); let rank = 'all'; /* CAP = awards shown per year before "more" */
+  const drop = (a, y) => `<div class="drop ${a.rank}"><b>${esc(a.pos)}</b><em>${esc(a.title)}</em>${esc(a.by)}<br>${M[a.date.slice(5) - 1]} ${y}, ${a.assoc === 'high school' ? 'in high school' : 'for ' + esc(a.assoc)}</div>`;
+  const drawRain = () => rain.innerHTML = years.map(y => {
+    const l = AWARDS.filter(a => a.date.startsWith(y) && (rank === 'all' || a.rank === rank)), open = opened.has(y), rest = l.length - CAP;
+    return `<div class="yr${l.length ? '' : ' none'}"><h3>${y}<small>${l.length} ${l.length === 1 ? 'award' : 'awards'}</small></h3>${(open ? l : l.slice(0, CAP)).map(a => drop(a, y)).join('')}${rest > 0 ? `<button class="drop rest" data-y="${y}" aria-expanded="${open}">${open ? 'Show fewer' : `Show ${rest} more`}</button>` : ''}</div>`;
+  }).join('');
+  rain.onclick = e => { const b = e.target.closest('.rest'); if (!b) return; const y = b.dataset.y; opened.has(y) ? opened.delete(y) : opened.add(y); drawRain(); rain.querySelector(`[data-y="${y}"]`).focus({ preventScroll: true }) };
+  drawRain();
   const cnt = k => AWARDS.filter(a => a.rank === k).length;
-  filt($('#af'), [['all', 'All', AWARDS.length], ['champion', 'Champion', cnt('champion'), 1], ['runner', 'Runner up', cnt('runner'), 1], ['speaker', 'Best speaker', cnt('speaker'), 1], ['award', 'ITB awards', cnt('award'), 1]], k => $$('.drop').forEach(d => d.classList.toggle('dim', k !== 'all' && !d.classList.contains(k))));
+  filt($('#af'), [['all', 'All', AWARDS.length], ['champion', 'Champion', cnt('champion'), 1], ['runner', 'Runner up', cnt('runner'), 1], ['speaker', 'Best speaker', cnt('speaker'), 1], ['award', 'ITB awards', cnt('award'), 1]], k => { rank = k; drawRain() });
 
   $('#orgs').innerHTML = ORGS.map(o => `<div><time>${o.year}</time><h3>${esc(o.role)}</h3><p class="ev">${esc(o.event)}</p><p>${esc(o.text)}</p></div>`).join('');
 
