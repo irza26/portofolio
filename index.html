@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muammar Irza Choirruzzat, data and geospatial engineer</title>
-<meta name="description" content="Muammar Irza Choirruzzat: data, geospatial and fullstack engineer from Bandung, Indonesia.">
+<meta name="description" content="Muammar Irza Choirruzzat, data and geospatial engineer applying machine learning to meteorology, groundwater and informatics.">
 <script>
   // Set the theme before first paint so it doesn't flash
   (function () {
@@ -168,7 +168,8 @@ h1 span { display: block; white-space: nowrap }
 
 /* Committees and skills */
 .duo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px }
-.duo.two { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.duo .sch { display: inline-block; background: var(--lime); color: #0c1236; border-radius: 8px; padding: 4px 11px; font-size: 15.5px; font-weight: 600; line-height: 1.35; margin: 2px 0 12px }
+.duo .th { margin-top: 10px } .duo .th:first-of-type { margin-top: 0 } .duo .th b { font-weight: 600 }
 .duo .fo { color: var(--soft); margin-top: 8px }
 .duo time { color: var(--soft) }
 .duo h3 { font-size: 29px; margin: 6px 0 8px; line-height: 1.08 }
@@ -214,7 +215,7 @@ h1 span { display: block; white-space: nowrap }
   .cal { --c1: 0% } .row::before { inset: 2px -10px }
   .row summary { display: block; padding-bottom: 14px } .who { padding: 12px 0 8px }
   .cal .grid i:not(.today) { opacity: .6 } .grid .today { opacity: .8 } .grid .today::before { top: -50px } .axis { font-size: 13px } .axis span { padding-left: 3px } .dt { font-size: 13px }
-  .duo, .duo.two { grid-template-columns: 1fr; gap: 40px }
+  .duo { grid-template-columns: 1fr; gap: 40px }
   .sk { gap: 26px } .sk div { grid-template-columns: 1fr; gap: 4px }
   .end { border-radius: 28px 28px 0 0; padding-top: 72px; margin-top: 110px }
 }
@@ -237,9 +238,9 @@ h1 span { display: block; white-space: nowrap }
 <header class="hero" id="top">
   <canvas id="speed" aria-hidden="true"></canvas><canvas id="wind" aria-hidden="true"></canvas>
   <div class="wrap intro">
-    <div class="name"><h1><span>Muammar Irza </span><span>Choirruzzat</span></h1><p class="deg"><span data-t="deg1"></span><span data-t="deg2"></span></p></div>
+    <div class="name"><h1><span>Muammar Irza </span><span>Choirruzzat</span></h1><p class="deg"><span data-t="deg0"></span><span data-t="deg1"></span><span data-t="deg2"></span></p></div>
     <div>
-      <p class="lead" data-t="lead">Data and geospatial engineer in Bandung with a meteorology degree. I've built flood forecasting platforms, surveyed solar plant sites, and now work on AI monitoring for factories. I also debate competitively.</p>
+      <p class="lead" data-t="lead">Data and geospatial engineer applying machine learning to every field I've studied: meteorology, groundwater and informatics. I've built 24-hour river level forecasts, I'm predicting groundwater potential zones for my master's thesis, and I work on predictive maintenance for factories.</p>
       <div class="acts"><a class="go" href="mailto:muammarirza123@gmail.com" data-t="email">Email me</a><a href="#projects" data-t="see">See projects</a><a href="https://www.linkedin.com/in/muammarirza" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
   </div>
@@ -268,7 +269,7 @@ h1 span { display: block; white-space: nowrap }
 
   <section class="sec" id="education">
     <div class="head"><h2 data-t="nEdu">Education</h2></div>
-    <div class="duo two" id="study"></div>
+    <div class="duo" id="study"></div>
   </section>
 
   <section class="sec" id="achievements">
@@ -323,10 +324,13 @@ const WORK = [
   { id: 'tutor', role: 'Mathematics Tutor', org: 'Bimbel MK', type: 'Part-time', start: '2022-07', end: '2022-08', text: 'Taught high school mathematics to students in grades 10–12, explaining core concepts, guiding problem-solving practice, and helping students prepare for school exams.', roleId: "Tutor Matematika", typeId: "Paruh waktu", textId: "Mengajar matematika SMA untuk siswa kelas 10–12: menjelaskan konsep inti, membimbing latihan soal, dan membantu siswa bersiap menghadapi ujian sekolah." },
 ];
 const STUDY = [
-  /* Hidden in the previous version too. Remove the comment marks to show it.
-  { id: 'mt', role: 'M.T. in Water Resources Engineering', org: 'Institut Teknologi Bandung (ITB)', type: 'Focus: geospatial mapping', start: '2025-08', end: null, est: '2027-06', text: 'Graduate research focusing on the application of Machine Learning and Artificial Intelligence in groundwater exploration, including potential zone prediction, spatial mapping modeling, and groundwater level trend analysis.', roleId: "M.T. Rekayasa Sumber Daya Air", typeId: "Fokus: pemetaan geospasial", textId: "Riset pascasarjana tentang penerapan Machine Learning dan Artificial Intelligence dalam eksplorasi air tanah, termasuk prediksi zona potensial, pemodelan pemetaan spasial, dan analisis tren muka air tanah." }, */
-  { id: 'if', role: 'S.Kom. in Informatics', org: 'Telkom University', type: 'Focus: data science and intelligent systems', start: '2023-09', end: null, est: '2027-06', text: 'Second undergraduate degree pursued alongside Meteorology, focused on software engineering, data systems, Artificial Intelligence, and full-stack development, oriented toward hydroinformatics applications for flood, water-cycle, and disaster systems.', roleId: "S.Kom. Informatika", typeId: "Fokus: sains data dan sistem cerdas", textId: "Gelar sarjana kedua yang ditempuh bersamaan dengan Meteorologi, berfokus pada rekayasa perangkat lunak, sistem data, Artificial Intelligence, dan pengembangan full-stack, dengan arah penerapan hidroinformatika untuk sistem banjir, siklus air, dan kebencanaan." },
-  { id: 'me', role: 'S.Si. in Meteorology', org: 'Institut Teknologi Bandung (ITB)', type: 'Focus: hydroinformatics', start: '2022-08', end: '2026-06', text: 'Undergraduate study in atmospheric science and climate systems, forming the scientific foundation later applied to flood forecasting, hydropower climate modeling, and disaster data systems.', roleId: "S.Si. Meteorologi", typeId: "Fokus: hidroinformatika", textId: "Studi sarjana di bidang sains atmosfer dan sistem iklim, menjadi landasan ilmiah yang kemudian diterapkan pada prakiraan banjir, pemodelan iklim untuk PLTA, dan sistem data kebencanaan." },
+  /* thesis: the title of the thesis. Leave '' to hide the line. plan: what the thesis will be about.
+     scholarship: shown as a highlighted line. */
+  { id: 'mt', role: 'M.T. in Groundwater Engineering', roleId: 'M.T. Teknik Air Tanah', org: 'Institut Teknologi Bandung (ITB)', type: 'Focus: geospatial mapping', typeId: 'Fokus: pemetaan geospasial', start: '2026-02', end: null, est: '2027-06',
+    scholarship: 'ITB research assistant scholarship awardee', scholarshipId: 'Awardee beasiswa asisten penelitian ITB',
+    plan: 'Applying machine learning and artificial intelligence to groundwater exploration: predicting potential zones, spatial mapping models, and groundwater level trend analysis.', planId: 'Penerapan machine learning dan artificial intelligence dalam eksplorasi air tanah: prediksi zona potensial, pemodelan pemetaan spasial, dan analisis tren muka air tanah.' },
+  { id: 'if', thesis: 'Multi-Horizon Water Level Forecasting 1–24 Hours Ahead in Pangkalpinang: Comparing XGBoost, LSTM, TCN, N-BEATS, and NBEATSx with Walk-Forward Validation', thesisId: 'Prakiraan Tinggi Muka Air Multi-Horizon 1–24 Jam ke Depan di Pangkalpinang: Perbandingan XGBoost, LSTM, TCN, N-BEATS, dan NBEATSx dengan Walk-Forward Validation', scholarship: 'Full scholarship', scholarshipId: 'Beasiswa penuh', role: 'S.Kom. in Informatics', org: 'Telkom University', type: 'Focus: data science and intelligent systems', start: '2023-09', end: null, est: '2027-06', text: 'Second undergraduate degree pursued alongside Meteorology, focused on software engineering, data systems, Artificial Intelligence, and full-stack development, oriented toward hydroinformatics applications for flood, water-cycle, and disaster systems.', roleId: "S.Kom. Informatika", typeId: "Fokus: sains data dan sistem cerdas", textId: "Gelar sarjana kedua yang ditempuh bersamaan dengan Meteorologi, berfokus pada rekayasa perangkat lunak, sistem data, Artificial Intelligence, dan pengembangan full-stack, dengan arah penerapan hidroinformatika untuk sistem banjir, siklus air, dan kebencanaan." },
+  { id: 'me', thesis: 'MR-FLOWS: Integrated Information System for Flood Overflow Mitigation in the Majalaya Watershed', thesisId: 'MR-FLOWS: Sistem Informasi Terintegrasi untuk Mitigasi Luapan Banjir di DAS Majalaya', role: 'S.Si. in Meteorology', org: 'Institut Teknologi Bandung (ITB)', type: 'Focus: hydroinformatics', start: '2022-08', end: '2026-06', text: 'Undergraduate study in atmospheric science and climate systems, forming the scientific foundation I now combine with machine learning for flood forecasting, along with hydropower climate modeling and disaster data systems.', roleId: "S.Si. Meteorologi", typeId: "Fokus: hidroinformatika", textId: "Studi sarjana di bidang sains atmosfer dan sistem iklim, landasan ilmiah yang sekarang saya gabungkan dengan machine learning untuk prakiraan banjir, serta dipakai di pemodelan iklim untuk PLTA dan sistem data kebencanaan." },
 ];
 const PROJECTS = [
   { id: 'bangka', name: 'Bangka Flood Forecast System', client: 'BWS Bangka Belitung', url: 'https://floodforecast.tech/dashboard', img: 'images/fotobangka.png', cat: 'fullstack data', tech: 'Python, FastAPI, PostgreSQL, machine learning', text: 'Predictive ML/DL system forecasting river water levels 24 hours ahead for the Bangka Belitung region, built end-to-end as a full-stack web app to support flood mitigation and early warning.', textId: "Sistem prediksi ML/DL yang memprakirakan tinggi muka air sungai 24 jam ke depan untuk wilayah Bangka Belitung, dibangun dari awal sampai akhir sebagai aplikasi web full-stack untuk mendukung mitigasi banjir dan peringatan dini." },
@@ -376,6 +380,9 @@ const PLACES = [
 
 /* Interface text: English, then Indonesian */
 const TEXT = {
+  thesis: ["Thesis:", "Skripsi:"],
+  plan: ["Thesis in progress:", "Sedang tesis:"],
+  deg0: ["M.T. in Groundwater Engineering, ITB (thesis in progress)", "M.T. Teknik Air Tanah, ITB (sedang tesis)"],
   deg1: ["S.Si. in Meteorology, ITB", "S.Si. Meteorologi, ITB"],
   deg2: ["S.Kom. in Informatics, Telkom University (thesis completed)", "S.Kom. Informatika, Telkom University (skripsi selesai)"],
   nProj: ["Projects", "Proyek"],
@@ -385,7 +392,7 @@ const TEXT = {
   nCom: ["Committees", "Kepanitiaan"],
   nSk: ["Skills", "Keahlian"],
   nCo: ["Contact", "Kontak"],
-  lead: ["Data and geospatial engineer in Bandung with a meteorology degree. I've built flood forecasting platforms, surveyed solar plant sites, and now work on AI monitoring for factories. I also debate competitively.", "Data dan geospatial engineer di Bandung, lulusan Meteorologi. Saya pernah membangun platform prakiraan banjir, mensurvei lokasi PLTS, dan sekarang mengerjakan monitoring AI untuk pabrik. Saya juga aktif lomba debat."],
+  lead: ["Data and geospatial engineer applying machine learning to every field I've studied: meteorology, groundwater and informatics. I've built 24-hour river level forecasts, I'm predicting groundwater potential zones for my master's thesis, and I work on predictive maintenance for factories.", "Data dan geospatial engineer yang menerapkan machine learning di semua bidang yang saya pelajari: meteorologi, air tanah, dan informatika. Saya membangun prediksi tinggi muka air sungai 24 jam ke depan, memprediksi zona potensial air tanah untuk tesis S2, dan mengerjakan predictive maintenance untuk pabrik."],
   email: ["Email me", "Kirim email"],
   see: ["See projects", "Lihat proyek"],
   hint: ["Pick a station to see the work done there. Green ones have work still running. The wind is simulated, and it swirls around your pointer.", "Pilih titik di peta untuk melihat pekerjaan di sana. Titik hijau berarti masih ada yang berjalan. Anginnya simulasi dan berputar di sekitar kursormu."],
@@ -483,7 +490,7 @@ const RANKS = { 'Champion': 'Juara 1', 'Awardee': 'Penerima', 'Top 10 Best Speak
     const old = $$('.row').map(r => r.open);
     $('#work').innerHTML = WORK.map((x, i) => row(x, old.length ? old[i] : i === 0)).join('');
     $$('.row').forEach(r => r.addEventListener('toggle', syncAll)); syncAll();
-    $('#study').innerHTML = STUDY.map(x => `<div><time>${fmt(x.start)} – ${x.end ? fmt(x.end) : x.est ? t('est') + ' ' + fmt(x.est) : t('now')}</time><h3>${esc(f(x, 'role'))}</h3><p class="ev">${esc(x.org)}</p><p>${esc(f(x, 'text'))}</p><p class="fo">${esc(f(x, 'type'))}</p></div>`).join('');
+    $('#study').innerHTML = STUDY.map(x => `<div><time>${fmt(x.start)} – ${x.end ? fmt(x.end) : x.est ? t('est') + ' ' + fmt(x.est) : t('now')}</time><h3>${esc(f(x, 'role'))}</h3><p class="ev">${esc(x.org)}</p>${x.scholarship ? `<p class="sch">${esc(f(x, 'scholarship'))}</p>` : ''}${x.text ? `<p>${esc(f(x, 'text'))}</p>` : ''}${['thesis', 'plan'].map(k => x[k] ? `<p class="th"><b>${t(k)}</b> ${esc(f(x, k))}</p>` : '').join('')}<p class="fo">${esc(f(x, 'type'))}</p></div>`).join('');
   };
 
   /* Projects */
@@ -533,7 +540,7 @@ const RANKS = { 'Champion': 'Juara 1', 'Awardee': 'Penerima', 'Top 10 Best Speak
     b.innerHTML = `<svg viewBox="0 0 30 30" aria-hidden="true"><circle class="ring" cx="15" cy="15" r="10"/><circle class="fill" cx="15" cy="15" r="5"/></svg><span class="lb"></span>`;
     b.onclick = () => pick(i); inner.appendChild(b);
   });
-  let at = 3;
+  let at = PLACES.findIndex(p => p.name === 'Jakarta'); /* station open when the page loads */
   const pick = i => {
     at = i;
     $$('.stn').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
